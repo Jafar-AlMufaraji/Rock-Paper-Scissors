@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="Trio/Trio.csproj" />
+  <Project Path="Checks/Checks.csproj" />
+</Solution>
