@@ -2,9 +2,12 @@
 
 # TRIO · Rock Paper Scissors
 
+[![Latest release](https://img.shields.io/github/v/release/Jafar-AlMufaraji/trio-rock-paper-scissors?label=Release&color=16a085)](https://github.com/Jafar-AlMufaraji/trio-rock-paper-scissors/releases/latest)
+[![Total release downloads](https://img.shields.io/github/downloads/Jafar-AlMufaraji/trio-rock-paper-scissors/total?label=Downloads&color=2776c4)](https://github.com/Jafar-AlMufaraji/trio-rock-paper-scissors/releases)
+
 A three-round Windows game built with C# and Windows Forms. Play in English or Arabic, switch languages mid-match, and see every move on one screen.
 
-**[Download for Windows x64](https://github.com/Jafar-AlMufaraji/trio-rock-paper-scissors/releases/latest/download/Trio-Windows.zip)** · [How to play](#how-to-play) · [Build from source](#build-from-source) · [Run the checks](#run-the-checks)
+**[Download for Windows x64 · Standalone EXE](https://github.com/Jafar-AlMufaraji/trio-rock-paper-scissors/releases/download/v1.1.0/Trio-v1.1.0-win-x64.exe)** · [How to play](#how-to-play) · [Build from source](#build-from-source) · [Run the checks](#run-the-checks)
 
 <img src="docs/images/round-result.png" width="820" alt="TRIO in English. Scissors beat paper in the third round, bringing the score to one win each and one draw.">
 
@@ -12,9 +15,10 @@ A three-round Windows game built with C# and Windows Forms. Play in English or A
 
 ## Play on Windows
 
-1. Install the **x64 .NET Desktop Runtime 11** from [Microsoft](https://dotnet.microsoft.com/en-us/download/dotnet/11.0) if it is not already installed.
-2. Download `Trio-Windows.zip` from the [latest release](https://github.com/Jafar-AlMufaraji/trio-rock-paper-scissors/releases/latest) and extract the entire archive.
-3. Open `Play\Trio.exe`. Keep the other files in the same folder.
+1. [Download Trio-v1.1.0-win-x64.exe](https://github.com/Jafar-AlMufaraji/trio-rock-paper-scissors/releases/download/v1.1.0/Trio-v1.1.0-win-x64.exe) for 64-bit Windows.
+2. Double-click the file to play. The .NET runtime is included, so there is no installer or ZIP file to unpack.
+
+The [v1.0.0 ZIP](https://github.com/Jafar-AlMufaraji/trio-rock-paper-scissors/releases/tag/v1.0.0) remains available for players who already have the x64 .NET Desktop Runtime 11.
 
 The game opens in Arabic. Select **English** in the upper-right corner to switch languages. The cards, scores, and round history change direction together. Your current match stays intact.
 
