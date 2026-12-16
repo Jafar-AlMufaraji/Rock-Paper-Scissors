@@ -68,7 +68,7 @@ To save screenshots of the test window, run `dotnet run --project Checks -c Rele
 
 ## Inside the game
 
-TRIO began as a C++ console game. This C# version keeps the three-round rules and separates the match logic from the Windows interface.
+TRIO began as a [C++ console game](https://github.com/Jafar-AlMufaraji/rock-paper-scissors-cpp). This C# version keeps the three-round rules and separates the match logic from the Windows interface.
 
 | Source | Responsibility |
 | --- | --- |
