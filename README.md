@@ -1,79 +1,35 @@
 <div align="center">
 
-# TRIO · Rock Paper Scissors
+# Rock Paper Scissors
 
-[![Latest release](https://img.shields.io/github/v/release/Jafar-AlMufaraji/trio-rock-paper-scissors?label=Release&color=16a085)](https://github.com/Jafar-AlMufaraji/trio-rock-paper-scissors/releases/latest)
-[![Total release downloads](https://img.shields.io/github/downloads/Jafar-AlMufaraji/trio-rock-paper-scissors/total?label=Downloads&color=2776c4)](https://github.com/Jafar-AlMufaraji/trio-rock-paper-scissors/releases)
+Three rounds against the computer. Play in a terminal or watch the moves unfold in TRIO for Windows.
 
-A three-round Windows game built with C# and Windows Forms. Play in English or Arabic, switch languages mid-match, and see every move on one screen.
+**[Play TRIO on Windows x64](https://github.com/Jafar-AlMufaraji/Rock-Paper-Scissors/releases/download/v1.1.0/Trio-v1.1.0-win-x64.exe)** · [Download the console game](https://github.com/Jafar-AlMufaraji/Rock-Paper-Scissors/releases/download/cpp-v1.0.0/Rock-Paper-Scissors-CPP-v1.0.0-win-x64.exe) · [All releases](https://github.com/Jafar-AlMufaraji/Rock-Paper-Scissors/releases)
 
-**[Download for Windows x64 · Standalone EXE](https://github.com/Jafar-AlMufaraji/trio-rock-paper-scissors/releases/download/v1.1.0/Trio-v1.1.0-win-x64.exe)** · [How to play](#how-to-play) · [Build from source](#build-from-source) · [Run the checks](#run-the-checks)
-
-<img src="docs/images/round-result.png" width="820" alt="TRIO in English. Scissors beat paper in the third round, bringing the score to one win each and one draw.">
+<img src="csharp/docs/images/round-result.png" width="820" alt="TRIO showing both moves, the score and the history of a three-round match.">
 
 </div>
 
-## Play on Windows
+## Choose an edition
 
-1. [Download Trio-v1.1.0-win-x64.exe](https://github.com/Jafar-AlMufaraji/trio-rock-paper-scissors/releases/download/v1.1.0/Trio-v1.1.0-win-x64.exe) for 64-bit Windows.
-2. Double-click the file to play. The .NET runtime is included, so there is no installer or ZIP file to unpack.
-
-The [v1.0.0 ZIP](https://github.com/Jafar-AlMufaraji/trio-rock-paper-scissors/releases/tag/v1.0.0) remains available for players who already have the x64 .NET Desktop Runtime 11.
-
-The game opens in Arabic. Select **English** in the upper-right corner to switch languages. The cards, scores, and round history change direction together. Your current match stays intact.
+| Release | What you get | Source and build instructions |
+| --- | --- | --- |
+| [TRIO v1.1.0](https://github.com/Jafar-AlMufaraji/Rock-Paper-Scissors/releases/tag/v1.1.0) | Standalone Windows x64 executable with .NET included | [C# and Windows Forms](csharp/) |
+| [TRIO v1.0.0](https://github.com/Jafar-AlMufaraji/Rock-Paper-Scissors/releases/tag/v1.0.0) | Original Windows ZIP requiring .NET Desktop Runtime 11 x64 | [Original source](https://github.com/Jafar-AlMufaraji/Rock-Paper-Scissors/tree/v1.0.0) |
+| [Console v1.0.0](https://github.com/Jafar-AlMufaraji/Rock-Paper-Scissors/releases/tag/cpp-v1.0.0) | Windows x64 executable and portable C++17 source | [C++ and CMake](cpp/) |
 
 ## How to play
 
-Hover over a move to preview it. Click once or use a number key to play. The computer chooses one of the three moves with equal probability. Its animation slows to reveal the choice, then the scoreboard updates.
+Choose **1** for rock, **2** for paper or **3** for scissors. Rock beats scissors, scissors cut paper and paper covers rock. Each win earns one point. Draws count toward the three rounds. The higher score wins.
 
-| Key | Move | Beats |
-| :---: | --- | --- |
-| `1` | Rock | Scissors |
-| `2` | Paper | Rock |
-| `3` | Scissors | Paper |
+**TRIO** opens in Arabic. Select **English** in the top right to switch languages without losing your score. Click a move or use the number keys. Watch the computer reveal its choice and review the round history.
 
-Every match lasts **three rounds**. A draw counts as a round and awards no point. The player with more wins takes the match. Equal scores mean a draw. Select **Play again** to reset the board.
+**Console** runs in a terminal. Press Enter after each choice, then type Y to play again or N to exit.
 
-<details>
-<summary>See the move picker and round history</summary>
+| TRIO move picker | Console match |
+| :---: | :---: |
+| ![Move picker](csharp/docs/images/move-picker.png) | ![Terminal scoreboard](cpp/docs/images/console.png) |
 
-![Move selection in round two, showing all three controls and the result of the previous round](docs/images/move-picker.png)
+## Testing
 
-</details>
-
-## Build from source
-
-Use Windows with the [.NET 11 SDK](https://dotnet.microsoft.com/en-us/download/dotnet/11.0). The game and its checks use the .NET libraries included with the SDK.
-
-```powershell
-git clone https://github.com/Jafar-AlMufaraji/trio-rock-paper-scissors.git
-cd trio-rock-paper-scissors
-dotnet build Trio.slnx -c Release
-dotnet run --project Trio -c Release --no-build
-```
-
-In Visual Studio 2026, open [Trio.slnx](Trio.slnx) with the **.NET desktop development** workload installed and set **Trio** as the startup project.
-
-## Run the checks
-
-Run this command from the repository root in a Windows desktop session.
-
-```powershell
-dotnet run --project Checks -c Release
-```
-
-The checks cover all **729 possible matches**. Each round has nine player–computer pairings, giving 9 × 9 × 9 sequences. The window checks also exercise keyboard input, double-click protection, language switching, the scoreboard, and replay.
-
-To save screenshots of the test window, run `dotnet run --project Checks -c Release -- preview`.
-
-## Inside the game
-
-TRIO began as a [C++ console game](https://github.com/Jafar-AlMufaraji/rock-paper-scissors-cpp). This C# version keeps the three-round rules and separates the match logic from the Windows interface.
-
-| Source | Responsibility |
-| --- | --- |
-| [Match.cs](Trio/Match.cs) | Resolves moves, records each round, and decides the match winner. |
-| [ChoiceRoll.cs](Trio/ChoiceRoll.cs) | Samples the computer's move once, then animates the reveal independently of frame rate. |
-| [MainForm.cs](Trio/MainForm.cs) · [Duel](Trio/MainForm.Duel.cs) · [Header](Trio/MainForm.Header.cs) | Coordinates input, bilingual layout, scores, and replay. |
-| [Art.cs](Trio/Art.cs) · [GameButton.cs](Trio/GameButton.cs) · [Chime.cs](Trio/Chime.cs) | Draws the illustrations and buttons and generates sound effects in memory. |
-| [Checks](Checks/) | Runs the rule and interface checks. |
+Both editions check all 729 possible three-round matches. The [Windows checks](csharp/Checks/) also cover input, language switching and replay. The [console tests](cpp/tests/) include invalid input and interrupted matches.

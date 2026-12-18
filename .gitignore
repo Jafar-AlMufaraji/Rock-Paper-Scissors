@@ -1,33 +1,7 @@
-# Build and publish output
-[Bb]in/
-[Oo]bj/
-artifacts/
-publish/
-Play/
-Trio-Windows*.zip
-TestResults/
-
-# Local screenshots
-/preview/
-
-# IDE and user settings
 .vs/
-.idea/
-.vscode/
+bin/
+obj/
+build/
 *.user
-*.suo
-*.rsuser
-*.userosscache
-*.sln.docstates
-
-# Local configuration and signing material
-.env
-.env.*
-*.pfx
-*.snk
-*.key
-
-# System files
-.DS_Store
-Thumbs.db
-Desktop.ini
+*.exe
+*.pdb

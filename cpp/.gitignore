@@ -1,0 +1,23 @@
+# CMake and compiler outputs
+/build*/
+/out/
+/cmake-build-*/
+CMakeFiles/
+CMakeCache.txt
+CMakeUserPresets.json
+*.exe
+*.obj
+*.o
+*.pdb
+*.ilk
+*.log
+
+# Local IDE settings
+.vs/
+.vscode/
+.idea/
+*.user
+*.suo
+*.VC.db
+Thumbs.db
+.DS_Store

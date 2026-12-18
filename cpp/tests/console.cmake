@@ -1,0 +1,43 @@
+function(play input)
+    set(input_path "${CMAKE_CURRENT_BINARY_DIR}/moves.txt")
+    file(WRITE "${input_path}" "${input}")
+    execute_process(COMMAND "${GAME}" INPUT_FILE "${input_path}"
+        OUTPUT_VARIABLE output RESULT_VARIABLE status TIMEOUT 5)
+    if(NOT status STREQUAL "0")
+        message(FATAL_ERROR "Game failed or did not exit: ${status}")
+    endif()
+    set(transcript "${output}" PARENT_SCOPE)
+endfunction()
+
+function(expect_count text expected)
+    string(REGEX MATCHALL "${text}" matches "${transcript}")
+    list(LENGTH matches count)
+    if(NOT count EQUAL expected)
+        message(FATAL_ERROR "Expected ${expected} occurrences of '${text}', got ${count}")
+    endif()
+endfunction()
+
+play("1\n2\n3\nN\n")
+expect_count("Round Winner" 3)
+expect_count("Game Over" 1)
+expect_count("Draws" 1)
+
+# A bad line must not consume a turn or leave the input stream stuck.
+play("x\n\n0\n4\n1x\n2 3\n999999999999999\n 1 \n2\n3\nmaybe\ny\n3\n2\n1\nn\n")
+expect_count("Invalid choice" 7)
+expect_count("Please enter Y or N" 1)
+expect_count("Round Winner" 6)
+expect_count("Game Over" 2)
+expect_count("Draws" 2)
+expect_count("Player1 Choice: Stone" 2)
+expect_count("Player1 Choice: Paper" 2)
+expect_count("Player1 Choice: Scissors" 2)
+
+# End of input cancels an incomplete match, but preserves completed results.
+play("2\n")
+expect_count("Round Winner" 1)
+expect_count("Game Over" 0)
+play("1\n2\n3\n")
+expect_count("Game Over" 1)
+play("")
+expect_count("Round Winner" 0)

@@ -1,7 +1,5 @@
-* text=auto
-*.cs text eol=crlf
-*.csproj text eol=crlf
-*.slnx text eol=crlf
-*.md text eol=lf
+*.cs linguist-language=C# linguist-detectable
+*.cpp linguist-language=C++ linguist-detectable
+*.hpp linguist-language=C++ linguist-detectable
 *.png binary
 *.ico binary
