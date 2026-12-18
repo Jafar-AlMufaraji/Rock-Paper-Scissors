@@ -14,9 +14,8 @@ Three rounds against the computer. Play in a terminal or watch the moves unfold 
 
 | Release | What you get | Source and build instructions |
 | --- | --- | --- |
-| [TRIO v1.1.0](https://github.com/Jafar-AlMufaraji/Rock-Paper-Scissors/releases/tag/v1.1.0) | Standalone Windows x64 executable with .NET included | [C# and Windows Forms](csharp/) |
-| [TRIO v1.0.0](https://github.com/Jafar-AlMufaraji/Rock-Paper-Scissors/releases/tag/v1.0.0) | Original Windows ZIP requiring .NET Desktop Runtime 11 x64 | [Original source](https://github.com/Jafar-AlMufaraji/Rock-Paper-Scissors/tree/v1.0.0) |
-| [Console v1.0.0](https://github.com/Jafar-AlMufaraji/Rock-Paper-Scissors/releases/tag/cpp-v1.0.0) | Windows x64 executable and portable C++17 source | [C++ and CMake](cpp/) |
+| [C# Windows Forms v1.1.0](https://github.com/Jafar-AlMufaraji/Rock-Paper-Scissors/releases/tag/v1.1.0) | Standalone Windows x64 executable with .NET included | [C# and Windows Forms](csharp/) |
+| [C++ Console v1.0.0](https://github.com/Jafar-AlMufaraji/Rock-Paper-Scissors/releases/tag/cpp-v1.0.0) | Windows x64 executable and portable C++17 source | [C++ and CMake](cpp/) |
 
 ## How to play
 
